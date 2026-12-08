@@ -50,8 +50,7 @@ class NouveauCommentaire extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            // 'contenu_id' => $this->commentaire->contenu_id,
-            // 'texte' => $this->commentaire->texte,
+            //
         ];
     }
 
