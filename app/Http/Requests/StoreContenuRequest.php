@@ -26,6 +26,7 @@ class StoreContenuRequest extends FormRequest
             'titre' => 'required|string|max:255',
             'categorie' => 'required|string',
             'description' => 'nullable|string',
+            'auteur_id' => 'nullable|string',
         ];
     }
 }
