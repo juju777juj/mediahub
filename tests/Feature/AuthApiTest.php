@@ -7,6 +7,8 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Queue;
+use App\Jobs\EnvoyerEmailBienvenue;
 
 class AuthApiTest extends TestCase
 {
@@ -44,7 +46,7 @@ class AuthApiTest extends TestCase
         ]);
         $reponse->assertStatus(200);
     }
-    
+
     public function test_connexion_echoue_mauvais_mot_de_passe(): void
     {
         User::factory()->create([
@@ -56,5 +58,16 @@ class AuthApiTest extends TestCase
             'password' => 'mauvais',
         ]);
         $reponse->assertStatus(401);
+    }
+
+    public function test_l_inscription_declenche_l_email_de_bienvenue(): void
+    {
+        Queue::fake();
+        $this->postJson('/api/register', [
+            'name' => 'Ada',
+            'email' => 'ada2@mediahub.fr',
+            'password' => 'motdepasse123',
+        ]);
+        Queue::assertPushed(EnvoyerEmailBienvenue::class);
     }
 }
